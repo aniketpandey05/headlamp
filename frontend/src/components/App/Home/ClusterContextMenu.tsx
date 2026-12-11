@@ -55,6 +55,7 @@ import { ConfirmDialog } from '../../common/ConfirmDialog';
 import ErrorBoundary from '../../common/ErrorBoundary/ErrorBoundary';
 import CopyButton from '../../common/Resource/CopyButton';
 import ClusterTagsDialog from '../Settings/ClusterTagsEditor';
+import KubeconfigDownloadDialog from './KubeconfigDownloadDialog';
 
 /**
  * The dialog of the first plugin delete handler that owns the cluster, or null when no plugin
@@ -98,6 +99,7 @@ export default function ClusterContextMenu({
   const menuId = useId('context-menu');
   const [openConfirmDialog, setOpenConfirmDialog] = React.useState<string | null>(null);
   const [tagsDialogOpen, setTagsDialogOpen] = React.useState(false);
+  const [kubeconfigDialogOpen, setKubeconfigDialogOpen] = React.useState(false);
   const dialogs = useTypedSelector(state => state.clusterProvider.dialogs);
   const menuItems = useTypedSelector(state => state.clusterProvider.menuItems);
   const deleteHandlers = useTypedSelector(state => state.clusterProvider.deleteHandlers);
@@ -233,6 +235,16 @@ export default function ClusterContextMenu({
         >
           <ListItemText>{t('translation|Edit tags')}</ListItemText>
         </MenuItem>
+        {cluster.kubeconfig_download && (
+          <MenuItem
+            onClick={() => {
+              setKubeconfigDialogOpen(true);
+              handleMenuClose();
+            }}
+          >
+            <ListItemText>{t('translation|Download kubeconfig')}</ListItemText>
+          </MenuItem>
+        )}
         {(pluginDeleteDialog !== null ||
           ((!menuItems || menuItems.length === 0) &&
             ((cluster.meta_data?.source === 'dynamic_cluster' &&
@@ -320,6 +332,13 @@ export default function ClusterContextMenu({
         clusterInfo={cluster}
         onClose={() => setTagsDialogOpen(false)}
       />
+      {cluster.kubeconfig_download && (
+        <KubeconfigDownloadDialog
+          open={kubeconfigDialogOpen}
+          cluster={cluster.name}
+          onClose={() => setKubeconfigDialogOpen(false)}
+        />
+      )}
       {openConfirmDialog !== null &&
         dialogs.map((Dialog, index) => {
           return (
