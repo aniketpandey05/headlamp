@@ -139,6 +139,7 @@ func buildHeadlampCFG(conf *config.Config, kubeConfigStore kubeconfig.ContextSto
 		EnableNamespaceDiscovery:     conf.EnableNamespaceDiscovery,
 		NamespaceDiscoveryQPS:        conf.NamespaceDiscoveryQPS,
 		NamespaceDiscoveryTimeout:    conf.NamespaceDiscoveryTimeout,
+		EnableKubeconfigDownload:     conf.EnableKubeconfigDownload,
 	}
 }
 
@@ -252,6 +253,7 @@ func createHeadlampConfig(conf *config.Config) *HeadlampConfig {
 		HeadlampCFG:               buildHeadlampCFG(conf, kubeConfigStore),
 		OidcAutoLogin:             conf.OidcAutoLogin,
 		OidcClientID:              conf.OidcClientID,
+		OidcCLIClientID:           conf.OidcCLIClientID,
 		OidcValidatorClientID:     conf.OidcValidatorClientID,
 		OidcClientSecret:          conf.OidcClientSecret,
 		OidcIdpIssuerURL:          conf.OidcIdpIssuerURL,
